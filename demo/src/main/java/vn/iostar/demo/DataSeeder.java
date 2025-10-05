@@ -1,7 +1,9 @@
+// vn/iostar/demo/DataSeeder.java
 package vn.iostar.demo;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import vn.iostar.demo.entity.Category;
 import vn.iostar.demo.entity.User;
@@ -9,43 +11,24 @@ import vn.iostar.demo.repository.CategoryRepository;
 import vn.iostar.demo.repository.UserRepository;
 
 @Component
+@RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {
-
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private CategoryRepository categoryRepository;
+    private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
+    private final PasswordEncoder encoder;
 
     @Override
-    public void run(String... args) throws Exception {
+    public void run(String... args) {
         if (userRepository.count() == 0) {
-            User admin = new User();
-            admin.setUsername("admin");
-            admin.setPassword("123456");
-            admin.setRole("ADMIN");
+            var admin = new User(null,"admin", encoder.encode("123456"), "ROLE_ADMIN");
+            var user  = new User(null,"user",  encoder.encode("123456"), "ROLE_USER");
             userRepository.save(admin);
-
-            User user = new User();
-            user.setUsername("user");
-            user.setPassword("123456");
-            user.setRole("USER");
             userRepository.save(user);
         }
-
         if (categoryRepository.count() == 0) {
-            Category cat1 = new Category();
-            cat1.setName("Điện thoại");
-
-            Category cat2 = new Category();
-            cat2.setName("Laptop");
-
-            Category cat3 = new Category();
-            cat3.setName("Phụ kiện");
-
-            categoryRepository.save(cat1);
-            categoryRepository.save(cat2);
-            categoryRepository.save(cat3);
+            categoryRepository.save(new Category(null,"Điện thoại"));
+            categoryRepository.save(new Category(null,"Laptop"));
+            categoryRepository.save(new Category(null,"Phụ kiện"));
         }
     }
 }

@@ -7,9 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
-
-    @GetMapping
-    public String adminDashboard() {
-        return "admin/index";
-    }
+    @GetMapping("/home")
+    public String home() { return "admin/index"; } // trả về template admin/index.html
 }

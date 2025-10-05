@@ -7,9 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/user")
 public class UserController {
-
-    @GetMapping
-    public String userHome() {
-        return "user/index";
-    }
+    @GetMapping("/home")
+    public String home() { return "user/index"; } // user/index.html
 }

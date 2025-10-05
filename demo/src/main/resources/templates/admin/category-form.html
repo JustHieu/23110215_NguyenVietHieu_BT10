@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: html(pageTitle=${categoryDto.id == null ? 'Thêm Danh mục' : 'Sửa Danh mục'}, content=~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white">
+            <h4 class="mb-0" th:text="${categoryDto.id == null ? 'Thêm Danh mục mới' : 'Chỉnh sửa Danh mục'}"></h4>
+        </div>
+        <div class="card-body">
+            <form th:action="${categoryDto.id == null} ? @{/admin/categories/add} : @{/admin/categories/edit/{id}(id=${categoryDto.id})}"
+                  th:object="${categoryDto}" method="post">
+                <input type="hidden" th:field="*{id}" />
+                <div class="mb-3 col-md-6">
+                    <label for="name" class="form-label">Tên danh mục</label>
+                    <input type="text" class="form-control" th:field="*{name}" 
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Lưu</button>
+                <a href="/admin/categories" class="btn btn-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
